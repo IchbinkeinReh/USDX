@@ -44,8 +44,14 @@ final class PhoneSzene: UIResponder, UIWindowSceneDelegate {
         window.makeKeyAndVisible()
         self.window = window
         // Einmal fragen, damit "Hey Siri, spiele ... in UltraStar" im Auto geht.
-        if INPreferences.siriAuthorizationStatus() == .notDetermined {
-            INPreferences.requestSiriAuthorization { _ in }
+        // Ohne Siri-Berechtigung (neu signiert, LiveContainer) wirft
+        // INPreferences eine Objective-C-Ausnahme - dann eben ohne Siri.
+        if let ausnahme = Ausnahme_versuche({
+            if INPreferences.siriAuthorizationStatus() == .notDetermined {
+                INPreferences.requestSiriAuthorization { _ in }
+            }
+        }) {
+            NSLog("Siri nicht verfuegbar: %@", ausnahme.reason ?? ausnahme.name.rawValue)
         }
     }
 }
