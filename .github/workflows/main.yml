@@ -36,7 +36,6 @@ jobs:
             make
             pkgconf
             mingw-w64-x86_64-gcc
-            mingw-w64-x86_64-tools
       - name: Install Dependencies
         run: |
           curl.exe -L --max-time 60 -o fpc-installer.exe "https://sourceforge.net/projects/freepascal/files/Win32/3.2.2/fpc-3.2.2.win32.and.win64.exe/download"
