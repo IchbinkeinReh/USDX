@@ -4,7 +4,15 @@ on:
   push:
     branches:
       - master
+    # Die iOS-App hat ihren eigenen Ablauf (ios.yml); fuer sie das ganze
+    # Spiel zu bauen kostet nur Zeit.
+    paths-ignore:
+      - 'ios/**'
+      - '.github/workflows/ios.yml'
   pull_request:
+    paths-ignore:
+      - 'ios/**'
+      - '.github/workflows/ios.yml'
 jobs:
   build_windows:
     name: Build for Windows

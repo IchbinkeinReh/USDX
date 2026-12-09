@@ -1,0 +1,39 @@
+# Die iOS-App (ios/): Kern testen, App fuer den Simulator bauen. Ohne
+# Signatur - zum Installieren braucht es Xcode und ein eigenes Team, siehe
+# ios/README.md.
+name: iOS
+
+on:
+  push:
+    branches:
+      - master
+    paths:
+      - 'ios/**'
+      - '.github/workflows/ios.yml'
+  pull_request:
+    paths:
+      - 'ios/**'
+      - '.github/workflows/ios.yml'
+
+jobs:
+  ios:
+    name: Kern testen, App bauen
+    runs-on: macos-15
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v6
+      - name: Kern testen
+        working-directory: ios/Kern
+        run: swift test
+      - name: Projekt erzeugen
+        working-directory: ios
+        run: |
+          brew install xcodegen
+          xcodegen
+      - name: App bauen
+        working-directory: ios
+        run: |
+          xcodebuild -project UltraStar.xcodeproj -scheme UltraStar \
+            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
+            CODE_SIGNING_ALLOWED=NO build | tail -n 80
+          exit ${PIPESTATUS[0]}

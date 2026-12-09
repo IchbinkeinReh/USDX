@@ -1,0 +1,6 @@
+# Xcode-Projekt wird aus project.yml erzeugt (xcodegen)
+*.xcodeproj/
+xcuserdata/
+DerivedData/
+Kern/.build/
+Kern/.swiftpm/

@@ -1,0 +1,38 @@
+# Xcode-Projekt fuer die iOS-App. Erzeugen auf dem Mac mit
+#   brew install xcodegen && xcodegen
+# (siehe README.md). Die .xcodeproj gehoert nicht ins Repository.
+name: UltraStar
+options:
+  bundleIdPrefix: de.ichbinkeinreh
+  deploymentTarget:
+    iOS: "16.0"
+  developmentLanguage: de
+packages:
+  USDXKern:
+    path: Kern
+settings:
+  base:
+    # Adresse der Weboberflaeche. USDX_DOMAIN muss deren Host sein
+    # (App-gebundene Domain, siehe WebAnsicht.swift).
+    USDX_SERVER: https://ultrastar.ichbinkeinreh.de/
+    USDX_DOMAIN: ultrastar.ichbinkeinreh.de
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    SWIFT_VERSION: "5.0"
+    # Eigenes Team eintragen (oder in Xcode unter Signing waehlen).
+    DEVELOPMENT_TEAM: ""
+targets:
+  UltraStar:
+    type: application
+    platform: iOS
+    sources:
+      - path: App
+    dependencies:
+      - package: USDXKern
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: de.ichbinkeinreh.ultrastar
+        INFOPLIST_FILE: App/Info.plist
+        CODE_SIGN_ENTITLEMENTS: App/UltraStar.entitlements
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        TARGETED_DEVICE_FAMILY: "1,2"
