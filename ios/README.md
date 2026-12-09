@@ -67,7 +67,12 @@ Kennung von m4a oder mp3 beginnen. Hinter der Anmeldung dazu
 `USDX_BENUTZER` und `USDX_PASSWORT`.
 
 GitHub baut bei jeder Änderung unter `ios/` Kern und App
-(`.github/workflows/ios.yml`, ohne Signatur).
+(`.github/workflows/ios.yml`, auch von Hand startbar) und legt die App als
+**unsignierte IPA** beim Lauf ab (Artefakt `UltraStar-ios-unsigned-…`).
+Installieren lässt sie sich nur nach dem Neusignieren mit einer eigenen
+Apple-ID, etwa mit Sideloadly oder AltStore. Die CarPlay-Berechtigung geht
+dabei verloren, solange Apple sie nicht erteilt hat; das iPhone-Teil läuft
+trotzdem.
 
 ## Am iPhone
 

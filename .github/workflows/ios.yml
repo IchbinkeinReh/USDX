@@ -1,6 +1,6 @@
-# Die iOS-App (ios/): Kern testen, App fuer den Simulator bauen. Ohne
-# Signatur - zum Installieren braucht es Xcode und ein eigenes Team, siehe
-# ios/README.md.
+# Die iOS-App (ios/): Kern testen, App fuers Geraet bauen und als IPA
+# ablegen. Ohne Signatur - zum Installieren neu signieren (Sideloadly,
+# AltStore) oder mit Xcode und eigenem Team bauen, siehe ios/README.md.
 name: iOS
 
 on:
@@ -14,6 +14,7 @@ on:
     paths:
       - 'ios/**'
       - '.github/workflows/ios.yml'
+  workflow_dispatch:
 
 jobs:
   ios:
@@ -36,6 +37,23 @@ jobs:
         working-directory: ios
         run: |
           xcodebuild -project UltraStar.xcodeproj -scheme UltraStar \
-            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
-            CODE_SIGNING_ALLOWED=NO build | tail -n 80
+            -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY= \
+            build | tail -n 80
           exit ${PIPESTATUS[0]}
+      - name: IPA packen
+        working-directory: ios
+        run: |
+          VNAME=$(sed "s/+dev$/+dev-$(git rev-parse --short HEAD)/" ../VERSION)
+          echo "versionName=$VNAME" >> $GITHUB_ENV
+          mkdir -p Payload
+          cp -R build/Build/Products/Release-iphoneos/UltraStar.app Payload/
+          zip -qry "UltraStar-ios-unsigned-$VNAME.ipa" Payload
+          ls -l *.ipa
+      - name: IPA hochladen
+        uses: actions/upload-artifact@v6
+        with:
+          name: UltraStar-ios-unsigned-${{ env.versionName }}
+          path: ios/UltraStar-ios-unsigned-${{ env.versionName }}.ipa
+          if-no-files-found: error
