@@ -18,7 +18,9 @@ on:
 jobs:
   ios:
     name: Kern testen, App bauen
-    runs-on: macos-15
+    # Intel statt arm64: fuer arm64 hatte GitHub keine Runner frei (Lauf
+    # 48272761771 nach 15 min abgebrochen), macos-15-intel lief sofort.
+    runs-on: macos-15-intel
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v6
